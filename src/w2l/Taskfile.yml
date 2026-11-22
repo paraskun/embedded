@@ -1,0 +1,9 @@
+version: '3'
+
+includes:
+  rp:
+    taskfile: ./rp/Taskfile.yml
+    dir: ./rp
+  esp:
+    taskfile: ./esp/Taskfile.yml
+    dir: ./esp

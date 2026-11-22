@@ -1,28 +1,21 @@
-[package.metadata.xtask]
-project = "glim"
-part = "tx"
-target = "riscv32imc-unknown-none-elf"
-chip = "esp32c3"
-order = 0
-
 [package]
 name = "glim-rx"
-edition.workspace = true
-version.workspace = true
+edition = "2024"
+version = "0.0.0"
 
 [dependencies]
-embedded-hal-async = { workspace = true }
+embedded-hal-async = "1.0.0"
 
-embassy-executor = { workspace = true }
-embassy-time = { workspace = true }
-embassy-net = { workspace = true }
-embassy-sync = { workspace = true }
-embassy-futures = { workspace = true }
+embassy-executor = "0.10.0"
+embassy-time = "0.5.1"
+embassy-net = { version = "0.9.1", features = ["dhcpv4", "tcp", "udp"] }
+embassy-sync = "0.8.0"
+embassy-futures = "0.1.2"
 
-edge-dhcp = { workspace = true }
-edge-http = { workspace = true }
-edge-nal = { workspace = true }
-edge-nal-embassy = { workspace = true }
+edge-dhcp = "0.8.0"
+edge-http = "0.8.0"
+edge-nal = "0.7.0"
+edge-nal-embassy = "0.9.0"
 
 esp-hal = { version = "1.2.2", features = ["unstable", "esp32c3"] }
 esp-rtos = { version = "0.4.0", features = ["esp32c3", "embassy", "esp-radio"] }
@@ -33,10 +26,10 @@ esp-backtrace = { version = "0.20.0", features = ["esp32c3", "panic-handler", "d
 esp-println = { version = "0.18.0", features = ["esp32c3", "defmt-espflash"] }
 esp-storage = { version = "0.10.0", features = ["esp32c3"] }
 
-embedded-io-async = { workspace = true }
-static_cell = { workspace = true }
-panic-halt = { workspace = true }
-panic-reset = { workspace = true }
+embedded-io-async = "0.7.0"
+static_cell = "2.1.1"
+panic-halt = "1.0.0"
+panic-reset = "0.1.1"
 
 [build-dependencies]
 flate2 = "1"

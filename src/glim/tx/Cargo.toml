@@ -1,19 +1,12 @@
-[package.metadata.xtask]
-project = "glim"
-part = "tx"
-target = "thumbv6m-none-eabi"
-chip = "RP2040"
-order = 1
-
 [package]
 name = "glim-tx"
-edition.workspace = true
-version.workspace = true
+edition = "2024"
+version = "0.0.0"
 
 [dependencies]
-embassy-executor = { workspace = true }
-embassy-time = { workspace = true }
-embassy-futures = { workspace = true }
+embassy-executor = "0.10.0"
+embassy-time = "0.5.1"
+embassy-futures = "0.1.2"
 embassy-rp = { version = "0.10.0", features = [
     "rp2040",
     "time-driver",
@@ -26,4 +19,4 @@ cortex-m = { version = "0.7.9", features = [ "inline-asm" ] }
 cortex-m-rt = "0.7.6"
 
 panic-halt = "0.2.0"
-fixed = { workspace = true }
+fixed = "1.20.0"

@@ -1,0 +1,26 @@
+[package]
+name = "p1"
+edition = "2024"
+version = "0.0.0"
+
+[dependencies]
+shared = { path = "../../shared" }
+
+embassy-executor = "0.10.0"
+embassy-time = "0.5.1"
+embassy-futures = "0.1.2"
+embassy-rp = {
+  version = "0.10.0",
+  features = [
+    "rp2040",
+    "time-driver",
+    "executor-thread",
+    "critical-section-impl",
+    "executor-interrupt",
+  ],
+}
+
+cortex-m = { version = "0.7.9", features = ["inline-asm"] }
+cortex-m-rt = "0.7.6"
+
+panic-halt = "1.0.0"

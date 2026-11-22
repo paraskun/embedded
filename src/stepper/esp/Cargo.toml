@@ -1,0 +1,22 @@
+[package]
+name = "stepper-esp"
+edition = "2024"
+version = "0.0.0"
+
+[dependencies]
+embassy-executor = { version = "0.10.0", features = ["defmt"] }
+embassy-futures = "0.1.2"
+embassy-time = "0.5.1"
+embedded-hal-async = "1.0.0"
+
+esp-hal = { version = "1.2.2", features = ["esp32c3", "unstable"] }
+esp-rtos = { version = "0.4.0", features = ["esp32c3", "embassy", "esp-radio"] }
+esp-radio = { version = "1.0.0-beta.1", features = ["esp32c3", "ble", "unstable", "defmt"] }
+esp-bootloader-esp-idf = { version = "0.6.0", features = ["esp32c3"] }
+esp-alloc = { version = "0.11.0", features = ["esp32c3", "global-allocator", "compat", "defmt"] }
+esp-backtrace = { version = "0.20.0", features = ["esp32c3", "panic-handler", "defmt"] }
+esp-println = { version = "0.18.0", features = ["esp32c3", "defmt-espflash"] }
+
+trouble-host = { version = "0.7.0", features = ["defmt", "att-queued-writes"] }
+heapless = "0.9.4"
+static_cell = "2.1.1"

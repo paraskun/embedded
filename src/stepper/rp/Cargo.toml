@@ -1,18 +1,11 @@
-[package.metadata.xtask]
-project = "stepper"
-part = "rp"
-target = "thumbv8m.main-none-eabihf"
-chip = "RP235x"
-order = 1
-
 [package]
 name = "stepper-rp"
-edition.workspace = true
-version.workspace = true
+edition = "2024"
+version = "0.0.0"
 
 [dependencies]
-embassy-executor = { workspace = true }
-embassy-time = { workspace = true }
+embassy-executor = "0.10.0"
+embassy-time = "0.5.1"
 embassy-rp = { version = "0.10.0", features = [
     "rp235xa",
     "time-driver",
@@ -26,8 +19,8 @@ embedded-alloc = "0.7.0"
 cortex-m = "0.7"
 cortex-m-rt = "0.7.6"
 
-fixed = { workspace = true }
-panic-halt = { workspace = true }
+fixed = "1.20.0"
+panic-halt = "1.0.0"
 
 rhai = {
   version = "1.27.0", 

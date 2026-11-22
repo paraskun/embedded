@@ -1,0 +1,122 @@
+version: '3'
+
+vars:
+  IVERILOG: iverilog -g2012
+  VCD2LXT: vcd2lxt
+  GTKWAVE: gtkwave
+  GTKWAVE_FIFO: out/gtkwave.fifo
+  INCUS: '{{.INCUS | default "incus"}}'
+  VIVADO_CONTAINER: '{{.VIVADO_CONTAINER | default "ubuntu"}}'
+  VIVADO: '{{.VIVADO | default "/opt/Xilinx/Vivado/2015.4/bin/vivado"}}'
+  VIVADO_LICENSE: '{{.VIVADO_LICENSE | default "/opt/Xilinx/licenses/ise_vivado_petalinux.lic"}}'
+  VIVADO_COMPAT_LIB: '{{.VIVADO_COMPAT_LIB | default "/opt/Xilinx/Vivado_HLS/2015.4/lnx64/tools/gdb_v7_2"}}'
+  FPGA_PART: '{{.FPGA_PART | default "xc7a35tcpg236-1"}}'
+  CLOCK_DIV: '{{.CLOCK_DIV | default "12000000"}}'
+  VIVADO_BUILD_DIR: '{{.VIVADO_BUILD_DIR | default "out/vivado/clocker"}}'
+
+tasks:
+  default:
+    desc: Run the default FPGA simulations
+    cmds:
+      - task: all
+
+  all:
+    desc: Run the default comparator, mux, coder, and decoder simulations
+    deps: [cmp2, cmp4, cmp8, mux2, mux4, mux8, mux16, coder, decoder, pr_coder]
+
+  clean:
+    desc: Remove simulation and Vivado build output
+    cmds:
+      - rm -rf out
+
+  cmp2: { desc: Simulate the 2-bit comparator, sources: [cmp/cmp2.sv, cmp/tb_cmp2.sv], generates: [out/cmp2/sim.out, out/cmp2/sim.lxt], cmds: [{ task: sim, vars: { NAME: cmp2, SOURCES: 'cmp/cmp2.sv cmp/tb_cmp2.sv' } }] }
+  cmp4: { desc: Simulate the 4-bit comparator, sources: [cmp/cmp2.sv, cmp/cmp4.sv, cmp/tb_cmp4.sv], generates: [out/cmp4/sim.out, out/cmp4/sim.lxt], cmds: [{ task: sim, vars: { NAME: cmp4, SOURCES: 'cmp/cmp2.sv cmp/cmp4.sv cmp/tb_cmp4.sv' } }] }
+  cmp8: { desc: Simulate the 8-bit comparator, sources: [cmp/cmp2.sv, cmp/cmp8.sv, cmp/tb_cmp8.sv], generates: [out/cmp8/sim.out, out/cmp8/sim.lxt], cmds: [{ task: sim, vars: { NAME: cmp8, SOURCES: 'cmp/cmp2.sv cmp/cmp8.sv cmp/tb_cmp8.sv' } }] }
+  mux2: { desc: Simulate the 2-to-1 mux, sources: [mux/mux2.sv, mux/tb_mux2.sv], generates: [out/mux2/sim.out, out/mux2/sim.lxt], cmds: [{ task: sim, vars: { NAME: mux2, SOURCES: 'mux/mux2.sv mux/tb_mux2.sv' } }] }
+  mux4: { desc: Simulate the 4-to-1 mux, sources: [mux/mux2.sv, mux/mux4.sv, mux/tb_mux4.sv], generates: [out/mux4/sim.out, out/mux4/sim.lxt], cmds: [{ task: sim, vars: { NAME: mux4, SOURCES: 'mux/mux2.sv mux/mux4.sv mux/tb_mux4.sv' } }] }
+  mux8: { desc: Simulate the 8-to-1 mux, sources: [mux/mux2.sv, mux/mux4.sv, mux/mux8.sv, mux/tb_mux8.sv], generates: [out/mux8/sim.out, out/mux8/sim.lxt], cmds: [{ task: sim, vars: { NAME: mux8, SOURCES: 'mux/mux2.sv mux/mux4.sv mux/mux8.sv mux/tb_mux8.sv' } }] }
+  mux16: { desc: Simulate the 16-to-1 mux, sources: [mux/mux4.sv, mux/mux16.sv, mux/tb_mux16.sv], generates: [out/mux16/sim.out, out/mux16/sim.lxt], cmds: [{ task: sim, vars: { NAME: mux16, SOURCES: 'mux/mux4.sv mux/mux16.sv mux/tb_mux16.sv' } }] }
+  coder: { desc: Simulate the coder, sources: [coder/coder.sv, coder/tb_coder.sv], generates: [out/coder/sim.out, out/coder/sim.lxt], cmds: [{ task: sim, vars: { NAME: coder, SOURCES: 'coder/coder.sv coder/tb_coder.sv' } }] }
+  decoder: { desc: Simulate the decoder, sources: [decoder/decoder.sv, decoder/tb_decoder.sv], generates: [out/decoder/sim.out, out/decoder/sim.lxt], cmds: [{ task: sim, vars: { NAME: decoder, SOURCES: 'decoder/decoder.sv decoder/tb_decoder.sv' } }] }
+  pr_coder: { desc: Simulate the priority coder, sources: [pr_coder/pr_coder.sv, pr_coder/tb_pr_coder.sv], generates: [out/pr_coder/sim.out, out/pr_coder/sim.lxt], cmds: [{ task: sim, vars: { NAME: pr_coder, SOURCES: 'pr_coder/pr_coder.sv pr_coder/tb_pr_coder.sv' } }] }
+  sum: { desc: Simulate the 1-bit sum circuit, sources: [sum/sum.sv, sum/tb_sum.sv], generates: [out/sum/sim.out, out/sum/sim.lxt], cmds: [{ task: sim, vars: { NAME: sum, SOURCES: 'sum/sum.sv sum/tb_sum.sv' } }] }
+  sum4: { desc: Simulate the 4-bit sum circuit, sources: [sum/sum.sv, sum/cla4.sv, sum/sum4.sv, sum/tb_sum4.sv], generates: [out/sum4/sim.out, out/sum4/sim.lxt], cmds: [{ task: sim, vars: { NAME: sum4, SOURCES: 'sum/sum.sv sum/cla4.sv sum/sum4.sv sum/tb_sum4.sv' } }] }
+  sum16: { desc: Simulate the 16-bit sum circuit, sources: [sum/sum.sv, sum/cla4.sv, sum/sum4.sv, sum/sum16.sv, sum/tb_sum16.sv], generates: [out/sum16/sim.out, out/sum16/sim.lxt], cmds: [{ task: sim, vars: { NAME: sum16, SOURCES: 'sum/sum.sv sum/cla4.sv sum/sum4.sv sum/sum16.sv sum/tb_sum16.sv' } }] }
+  sum64: { desc: Simulate the 64-bit sum circuit, sources: [sum/sum.sv, sum/cla4.sv, sum/sum4.sv, sum/sum16.sv, sum/sum64.sv, sum/tb_sum64.sv], generates: [out/sum64/sim.out, out/sum64/sim.lxt], cmds: [{ task: sim, vars: { NAME: sum64, SOURCES: 'sum/sum.sv sum/cla4.sv sum/sum4.sv sum/sum16.sv sum/sum64.sv sum/tb_sum64.sv' } }] }
+  sum64x3: { desc: Simulate the 64-bit triple sum circuit, sources: [sum/sum.sv, sum/cla4.sv, sum/sum4.sv, sum/sum16.sv, sum/sum64.sv, sum/sum64x3.sv, sum/tb_sum64x3.sv], generates: [out/sum64x3/sim.out, out/sum64x3/sim.lxt], cmds: [{ task: sim, vars: { NAME: sum64x3, SOURCES: 'sum/sum.sv sum/cla4.sv sum/sum4.sv sum/sum16.sv sum/sum64.sv sum/sum64x3.sv sum/tb_sum64x3.sv' } }] }
+  ff: { desc: Simulate the flip-flop, sources: [mem/ff.sv, mem/tb_ff.sv], generates: [out/ff/sim.out, out/ff/sim.lxt], cmds: [{ task: sim, vars: { NAME: ff, SOURCES: 'mem/ff.sv mem/tb_ff.sv' } }] }
+  sr: { desc: Simulate the shift register, sources: [mem/sr.sv, mem/tb_sr.sv], generates: [out/sr/sim.out, out/sr/sim.lxt], cmds: [{ task: sim, vars: { NAME: sr, SOURCES: 'mem/sr.sv mem/tb_sr.sv' } }] }
+  cnt: { desc: Simulate the counter, sources: [cnt/cnt.sv, cnt/tb_cnt.sv], generates: [out/cnt/sim.out, out/cnt/sim.lxt], cmds: [{ task: sim, vars: { NAME: cnt, SOURCES: 'cnt/cnt.sv cnt/tb_cnt.sv' } }] }
+  cnt4: { desc: Simulate the 4-bit counter, sources: [cnt/cnt4.sv, cnt/tb_cnt4.sv], generates: [out/cnt4/sim.out, out/cnt4/sim.lxt], cmds: [{ task: sim, vars: { NAME: cnt4, SOURCES: 'cnt/cnt4.sv cnt/tb_cnt4.sv' } }] }
+  cnt5: { desc: Simulate the 5-bit counter, sources: [cnt/cnt5.sv, cnt/tb_cnt5.sv], generates: [out/cnt5/sim.out, out/cnt5/sim.lxt], cmds: [{ task: sim, vars: { NAME: cnt5, SOURCES: 'cnt/cnt5.sv cnt/tb_cnt5.sv' } }] }
+
+  sim:
+    internal: true
+    vars:
+      OUTPUT: out/{{.NAME}}/sim.out
+      WAVE: out/{{.NAME}}/sim.lxt
+    cmds:
+      - mkdir -p out/{{.NAME}}
+      - '{{.IVERILOG}} -o {{.OUTPUT}} {{.SOURCES}}'
+      - ./{{.OUTPUT}}
+      - '{{.VCD2LXT}} out/{{.NAME}}/sim.vcd {{.WAVE}}'
+
+  wave-cmp2: { desc: Open the 2-bit comparator waveform, cmds: [{ task: wave, vars: { NAME: cmp2 } }] }
+  wave-cmp4: { desc: Open the 4-bit comparator waveform, cmds: [{ task: wave, vars: { NAME: cmp4 } }] }
+  wave-cmp8: { desc: Open the 8-bit comparator waveform, cmds: [{ task: wave, vars: { NAME: cmp8 } }] }
+  wave-mux2: { desc: Open the 2-to-1 mux waveform, cmds: [{ task: wave, vars: { NAME: mux2 } }] }
+  wave-mux4: { desc: Open the 4-to-1 mux waveform, cmds: [{ task: wave, vars: { NAME: mux4 } }] }
+  wave-mux8: { desc: Open the 8-to-1 mux waveform, cmds: [{ task: wave, vars: { NAME: mux8 } }] }
+  wave-mux16: { desc: Open the 16-to-1 mux waveform, cmds: [{ task: wave, vars: { NAME: mux16 } }] }
+  wave-coder: { desc: Open the coder waveform, cmds: [{ task: wave, vars: { NAME: coder } }] }
+  wave-decoder: { desc: Open the decoder waveform, cmds: [{ task: wave, vars: { NAME: decoder } }] }
+  wave-pr_coder: { desc: Open the priority-coder waveform, cmds: [{ task: wave, vars: { NAME: pr_coder } }] }
+  wave-sum: { desc: Open the sum waveform, cmds: [{ task: wave, vars: { NAME: sum } }] }
+  wave-sum4: { desc: Open the 4-bit sum waveform, cmds: [{ task: wave, vars: { NAME: sum4 } }] }
+  wave-sum16: { desc: Open the 16-bit sum waveform, cmds: [{ task: wave, vars: { NAME: sum16 } }] }
+  wave-sum64: { desc: Open the 64-bit sum waveform, cmds: [{ task: wave, vars: { NAME: sum64 } }] }
+  wave-sum64x3: { desc: Open the 64-bit triple sum waveform, cmds: [{ task: wave, vars: { NAME: sum64x3 } }] }
+  wave-ff: { desc: Open the flip-flop waveform, cmds: [{ task: wave, vars: { NAME: ff } }] }
+  wave-sr: { desc: Open the shift-register waveform, cmds: [{ task: wave, vars: { NAME: sr } }] }
+  wave-cnt: { desc: Open the counter waveform, cmds: [{ task: wave, vars: { NAME: cnt } }] }
+  wave-cnt4: { desc: Open the 4-bit counter waveform, cmds: [{ task: wave, vars: { NAME: cnt4 } }] }
+  wave-cnt5: { desc: Open the 5-bit counter waveform, cmds: [{ task: wave, vars: { NAME: cnt5 } }] }
+
+  wave:
+    internal: true
+    deps: ['{{.NAME}}']
+    cmds:
+      - |
+        if pgrep -f gtkwave.tcl > /dev/null 2>&1; then
+          echo 'gtkwave::loadFile "{{.TASKFILE_DIR}}/out/{{.NAME}}/sim.lxt"' > {{.GTKWAVE_FIFO}}
+        else
+          mkfifo {{.GTKWAVE_FIFO}} 2>/dev/null || true
+          setsid {{.GTKWAVE}} --script gtkwave.tcl out/{{.NAME}}/sim.lxt &
+        fi
+
+  bitstream:
+    desc: Build the clocker FPGA bitstream with headless Vivado in Incus
+    sources: [clk/div.sv, clk/decoder.sv, clk/clock.sv, clk/clocker.sv, vivado/clocker.tcl, vivado/clocker.xdc]
+    generates: ['{{.VIVADO_BUILD_DIR}}/clocker.bit']
+    cmds:
+      - mkdir -p {{.VIVADO_BUILD_DIR}}
+      - |
+        {{.INCUS}} exec {{.VIVADO_CONTAINER}} \
+          --user "$(id -u)" --group "$(id -g)" \
+          --cwd {{.TASKFILE_DIR}} \
+          --env HOME=/tmp \
+          --env LD_LIBRARY_PATH={{.VIVADO_COMPAT_LIB}} \
+          --env XILINXD_LICENSE_FILE={{.VIVADO_LICENSE}} \
+          --env LM_LICENSE_FILE={{.VIVADO_LICENSE}} \
+          --env FPGA_PART={{.FPGA_PART}} \
+          --env CLOCK_DIV={{.CLOCK_DIV}} \
+          --env BUILD_DIR={{.TASKFILE_DIR}}/{{.VIVADO_BUILD_DIR}} \
+          -- {{.VIVADO}} -mode batch \
+            -source vivado/clocker.tcl \
+            -log {{.TASKFILE_DIR}}/{{.VIVADO_BUILD_DIR}}/vivado.log \
+            -journal {{.TASKFILE_DIR}}/{{.VIVADO_BUILD_DIR}}/vivado.jou
+
+  vivado-clean:
+    desc: Remove the Vivado clocker build directory
+    cmds:
+      - rm -rf {{.VIVADO_BUILD_DIR}}

@@ -1,0 +1,7 @@
+version: '3'
+
+tasks:
+  build:
+    desc: Build p1 RP2040 firmware
+    cmds:
+      - cargo build --release --bin counter

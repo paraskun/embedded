@@ -1,0 +1,22 @@
+{
+  "name": "stepper-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@codemirror/commands": "6.11.1",
+    "@codemirror/view": "6.43.15",
+    "codemirror": "6.0.2"
+  },
+  "devDependencies": {
+    "@types/web-bluetooth": "0.0.22",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}

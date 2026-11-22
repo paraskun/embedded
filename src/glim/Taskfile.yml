@@ -1,0 +1,9 @@
+version: '3'
+
+includes:
+  rx:
+    taskfile: ./rx/Taskfile.yml
+    dir: ./rx
+  tx:
+    taskfile: ./tx/Taskfile.yml
+    dir: ./tx

@@ -1,0 +1,29 @@
+[package]
+name = "p3"
+edition = "2024"
+version = "0.0.0"
+
+[dependencies]
+embassy-executor = "0.10.0"
+embassy-time = "0.5.1"
+embassy-futures = "0.1.2"
+embassy-usb = { version = "0.6.0" }
+static_cell = "2.1.1"
+portable-atomic = { version = "1", features = ["critical-section"] }
+panic-halt = "1.0.0"
+fixed = "1.20.0"
+
+cortex-m = { version = "0.7.9", features = ["inline-asm"] }
+cortex-m-rt = "0.7.6"
+embassy-rp = {
+  version = "0.10.0",
+  features = [
+    "rp2040",
+    "time-driver",
+    "executor-thread",
+    "critical-section-impl",
+    "executor-interrupt",
+  ],
+}
+embedded-graphics = "0.8.2"
+ssd1306 = { version = "0.10.0", features = [ "async" ] }

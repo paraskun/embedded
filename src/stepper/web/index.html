@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f9" />
+    <title>Stepper · Editor</title>
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Stepper</p>
+          <h1>Editor</h1>
+          <p class="subtitle">Write a script and transfer it to your device over Bluetooth.</p>
+        </div>
+      </header>
+
+      <section class="connection" aria-label="Device connection">
+        <div>
+          <strong id="device-name">No device connected</strong>
+          <p id="connection-detail">ESP32-C3 · Bluetooth LE</p>
+        </div>
+        <button id="connect" type="button" disabled>Connect device</button>
+      </section>
+
+      <section class="workspace" aria-labelledby="script-heading">
+        <div class="editor-header">
+          <h2 id="script-heading">Program source</h2>
+          <span class="file-type">Rhai · UTF-8</span>
+        </div>
+        <div id="editor"></div>
+        <div class="editor-footer">
+          <span id="byte-count">0 / 512 bytes</span>
+          <span>Device storage is limited to 512 bytes.</span>
+        </div>
+      </section>
+
+      <div class="actions">
+        <p>Sending stores the source; it does not run the script.</p>
+        <div class="buttons">
+          <button id="read" class="secondary" type="button" disabled>Read from device</button>
+          <button id="send" type="button" disabled>Send to device</button>
+        </div>
+      </div>
+
+      <section class="connection execution" aria-label="Script control">
+        <div>
+          <strong id="program-status" role="status">Script enable: Unknown</strong>
+          <p>Run uses the stored script, not unsent edits.<br />Enable status does not confirm execution.</p>
+        </div>
+        <div class="buttons">
+          <button id="check-status" class="secondary" type="button" disabled>Check status</button>
+          <button id="stop" class="secondary" type="button" disabled>Stop</button>
+          <button id="run" type="button" disabled>Run</button>
+        </div>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite">
+        Loading device connection support…
+      </p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

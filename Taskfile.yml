@@ -1,0 +1,21 @@
+version: '3'
+
+includes:
+  glim:
+    taskfile: ./src/glim/Taskfile.yml
+    dir: ./src/glim
+  counter:
+    taskfile: ./src/counter/Taskfile.yml
+    dir: ./src/counter
+  w2l:
+    taskfile: ./src/w2l/Taskfile.yml
+    dir: ./src/w2l
+  u2l:
+    taskfile: ./src/u2l/Taskfile.yml
+    dir: ./src/u2l
+  stepper:
+    taskfile: ./src/stepper/Taskfile.yml
+    dir: ./src/stepper
+  shared:
+    taskfile: ./src/shared/Taskfile.yml
+    dir: ./src/shared

@@ -1,0 +1,85 @@
+version: '3'
+
+tasks:
+  default:
+    desc: Compile the module testbench
+    cmds:
+      - task: build
+
+  build:
+    desc: Compile the testbench
+    dir: '{{dir .TASKFILE_DIR}}'
+    vars:
+      MODULE_PATH: '{{.MODULE | replace ":" "/"}}'
+    env:
+      FPGA_MODULE: '{{.MODULE}}'
+      FPGA_MODULE_PATH: '{{.MODULE_PATH}}'
+      FPGA_SOURCE_RESOLVER: '{{.TASKFILE_DIR}}/module_sources.zsh'
+    sources:
+      - '{{.TASKFILE_DIR}}/module_sources.zsh'
+      - '{{.TASKFILE_DIR}}/simulation.yml'
+      - '*/Taskfile.yml'
+      - '*/*/Taskfile.yml'
+      - '*/*.sv'
+      - '*/*/*.sv'
+    generates: ['out/{{.MODULE_PATH}}/sim.out']
+    cmds:
+      - |
+        sources=$(zsh -f "$FPGA_SOURCE_RESOLVER" --testbench "$FPGA_MODULE")
+        name=${FPGA_MODULE##*:}
+        mkdir -p "out/$FPGA_MODULE_PATH"
+        {{.IVERILOG | default "iverilog -g2012"}} -s "tb_$name" -o "out/$FPGA_MODULE_PATH/sim.out" $sources
+
+  waveform:
+    desc: Run the testbench and produce VCD and LXT waveforms
+    deps: [build]
+    dir: '{{dir .TASKFILE_DIR}}/out/{{.MODULE | default "" | replace ":" "/"}}'
+    env:
+      FPGA_MODULE: '{{.MODULE}}'
+      FPGA_SOURCE_RESOLVER: '{{.TASKFILE_DIR}}/module_sources.zsh'
+    sources:
+      - sim.out
+      - '{{dir .TASKFILE_DIR}}/*/*.mem'
+      - '{{dir .TASKFILE_DIR}}/*/*/*.mem'
+    generates: [sim.vcd, sim.lxt]
+    cmds:
+      - |
+        run_dir=$(mktemp -d .run.XXXXXX)
+        trap 'rm -rf -- "$run_dir"' EXIT
+        zsh -f "$FPGA_SOURCE_RESOLVER" --stage-memory "$run_dir" "$FPGA_MODULE"
+        (
+          cd "$run_dir"
+          vvp ../sim.out
+          {{.VCD2LXT | default "vcd2lxt"}} sim.vcd sim.lxt
+        )
+        mv -- "$run_dir/sim.vcd" "$run_dir/sim.lxt" .
+
+  view:
+    desc: Produce and open the waveform in GTKWave
+    deps: [waveform]
+    dir: '{{dir .TASKFILE_DIR}}'
+    cmds:
+      - '{{.GTKWAVE | default "gtkwave"}} "out/{{.MODULE | replace ":" "/"}}/sim.lxt"'
+
+  zip:
+    desc: Package the module, testbench, and dependency sources
+    dir: '{{dir .TASKFILE_DIR}}'
+    env:
+      FPGA_MODULE: '{{.MODULE}}'
+      FPGA_MODULE_PATH: '{{.MODULE | replace ":" "/"}}'
+      FPGA_SOURCE_RESOLVER: '{{.TASKFILE_DIR}}/module_sources.zsh'
+    cmds:
+      - |
+        name=${FPGA_MODULE##*:}
+        output_dir="out/$FPGA_MODULE_PATH"
+        mkdir -p "$output_dir"
+        staging=$(mktemp -d "$output_dir/.zip.XXXXXX")
+        trap 'rm -rf -- "$staging"' EXIT
+        mkdir "$staging/$name"
+        zsh -f "$FPGA_SOURCE_RESOLVER" --stage-package "$staging/$name" "$FPGA_MODULE"
+        (
+          cd "$staging"
+          zip -qr "$name.zip" "$name"
+        )
+        mv -- "$staging/$name.zip" "$output_dir/$name.zip"
+        printf '%s\n' "$output_dir/$name.zip"

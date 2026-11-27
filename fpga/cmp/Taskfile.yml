@@ -1,0 +1,6 @@
+version: '3'
+
+includes:
+  cmp2: cmp2/Taskfile.yml
+  cmp4: cmp4/Taskfile.yml
+  cmp8: cmp8/Taskfile.yml

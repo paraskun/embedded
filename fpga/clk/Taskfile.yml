@@ -1,0 +1,7 @@
+version: '3'
+
+includes:
+  clock: clock/Taskfile.yml
+  clocker: clocker/Taskfile.yml
+  decoder: decoder/Taskfile.yml
+  div: div/Taskfile.yml

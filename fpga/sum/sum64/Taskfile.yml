@@ -1,0 +1,11 @@
+version: '3'
+
+vars:
+  MODULE_DEPS: sum:sum16 sum:cla4
+
+includes:
+  simulation:
+    taskfile: '{{.FPGA_UTILS_DIR | default "../../utils"}}/simulation.yml'
+    flatten: true
+    vars:
+      MODULE: sum:sum64

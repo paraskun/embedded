@@ -1,0 +1,6 @@
+version: '3'
+
+includes:
+  cnt: cnt/Taskfile.yml
+  cnt4: cnt4/Taskfile.yml
+  cnt5: cnt5/Taskfile.yml

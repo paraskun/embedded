@@ -1,0 +1,7 @@
+version: '3'
+
+includes:
+  ff: ff/Taskfile.yml
+  sr: sr/Taskfile.yml
+  sr8: sr8/Taskfile.yml
+  mul: mul/Taskfile.yml

@@ -30,6 +30,12 @@
               espflash
               picotool
               nodejs
+              yq-go
+              iverilog
+              gtkwave
+              flock
+              zsh
+              zip
             ];
           };
         });

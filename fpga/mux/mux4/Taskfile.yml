@@ -1,0 +1,11 @@
+version: '3'
+
+vars:
+  MODULE_DEPS: ''
+
+includes:
+  simulation:
+    taskfile: '{{.FPGA_UTILS_DIR | default "../../utils"}}/simulation.yml'
+    flatten: true
+    vars:
+      MODULE: mux:mux4

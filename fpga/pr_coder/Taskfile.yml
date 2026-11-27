@@ -1,0 +1,18 @@
+version: '3'
+
+vars:
+  MODULE_DEPS: ''
+
+includes:
+  simulation:
+    taskfile: '{{.FPGA_UTILS_DIR | default "../utils"}}/simulation.yml'
+    flatten: true
+    vars:
+      MODULE: pr_coder:pr_coder
+
+tasks:
+  pr_coder: {cmds: [{task: build}]}
+  'pr_coder:build': {cmds: [{task: build}]}
+  'pr_coder:waveform': {cmds: [{task: waveform}]}
+  'pr_coder:view': {cmds: [{task: view}]}
+  'pr_coder:zip': {cmds: [{task: zip}]}

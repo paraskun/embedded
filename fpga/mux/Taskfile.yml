@@ -1,0 +1,7 @@
+version: '3'
+
+includes:
+  mux16: mux16/Taskfile.yml
+  mux2: mux2/Taskfile.yml
+  mux4: mux4/Taskfile.yml
+  mux8: mux8/Taskfile.yml

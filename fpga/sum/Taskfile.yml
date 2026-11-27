@@ -1,0 +1,9 @@
+version: '3'
+
+includes:
+  cla4: cla4/Taskfile.yml
+  sum: sum/Taskfile.yml
+  sum16: sum16/Taskfile.yml
+  sum4: sum4/Taskfile.yml
+  sum64: sum64/Taskfile.yml
+  sum64x3: sum64x3/Taskfile.yml

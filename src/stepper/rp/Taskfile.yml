@@ -5,3 +5,7 @@ tasks:
     desc: Build stepper RP2350 firmware
     cmds:
       - cargo build --release --bin stepper-rp
+
+  flash:
+    cmds:
+      - cargo run --release --bin stepper-rp

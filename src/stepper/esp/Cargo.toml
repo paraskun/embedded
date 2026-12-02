@@ -3,7 +3,7 @@ name = "stepper-esp"
 edition = "2024"
 version = "0.0.0"
 
-[dependencies]
+[target.'cfg(target_arch = "riscv32")'.dependencies]
 embassy-executor = { version = "0.10.0", features = ["defmt"] }
 embassy-futures = "0.1.2"
 embassy-time = "0.5.1"

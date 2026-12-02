@@ -1,0 +1,6 @@
+{
+    "rust-analyzer.linkedProjects": [
+        "src/stepper/rp/Cargo.toml",
+        "src/stepper/esp/Cargo.toml",
+    ]
+}

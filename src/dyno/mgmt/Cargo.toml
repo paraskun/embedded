@@ -1,7 +1,13 @@
 [package]
-name = "stepper-esp"
+name = "dyno"
 edition = "2024"
 version = "0.0.0"
+
+[[bin]]
+name = "dyno"
+test = false
+doctest = false
+bench = false
 
 [target.'cfg(target_arch = "riscv32")'.dependencies]
 embassy-executor = { version = "0.10.0", features = ["defmt"] }
@@ -15,8 +21,14 @@ esp-radio = { version = "1.0.0-beta.1", features = ["esp32c3", "ble", "unstable"
 esp-bootloader-esp-idf = { version = "0.6.0", features = ["esp32c3"] }
 esp-alloc = { version = "0.11.0", features = ["esp32c3", "global-allocator", "compat", "defmt"] }
 esp-backtrace = { version = "0.20.0", features = ["esp32c3", "panic-handler", "defmt"] }
-esp-println = { version = "0.18.0", features = ["esp32c3", "defmt-espflash"] }
+esp-println = { version = "0.18.0", default-features = false, features = ["esp32c3", "auto", "critical-section", "defmt-espflash"] }
 
 trouble-host = { version = "0.7.0", features = ["defmt", "att-queued-writes"] }
 heapless = "0.9.4"
 static_cell = "2.1.1"
+
+[lib]
+name = "dyno"
+test = false
+doctest = false
+bench = false

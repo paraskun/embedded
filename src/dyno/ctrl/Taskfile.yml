@@ -1,0 +1,10 @@
+version: '3'
+
+tasks:
+  build:
+    cmds:
+      - cargo build --release --target thumbv8m.main-none-eabihf --bin dyno-ctrl
+
+  flash:
+    cmds:
+      - cargo run --release --target thumbv8m.main-none-eabihf --bin dyno-ctrl

@@ -636,6 +636,46 @@ dependencies = [
 ]
 
 [[package]]
+name = "dyno"
+version = "0.0.0"
+dependencies = [
+ "embassy-executor",
+ "embassy-futures",
+ "embassy-time",
+ "embedded-hal-async",
+ "esp-alloc",
+ "esp-backtrace",
+ "esp-bootloader-esp-idf",
+ "esp-hal",
+ "esp-println",
+ "esp-radio",
+ "esp-rtos",
+ "heapless 0.9.4",
+ "static_cell",
+ "trouble-host",
+]
+
+[[package]]
+name = "dyno-ctrl"
+version = "0.0.0"
+dependencies = [
+ "cortex-m",
+ "cortex-m-rt",
+ "dyno",
+ "embassy-executor",
+ "embassy-futures",
+ "embassy-rp",
+ "embassy-sync 0.8.0",
+ "embassy-time",
+ "embedded-alloc",
+ "fixed",
+ "heapless 0.9.4",
+ "libm",
+ "panic-halt",
+ "rhai",
+]
+
+[[package]]
 name = "either"
 version = "1.18.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2684,45 +2724,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0530892bb4fa575ee0da4b86f86c667132a94b74bb72160f58ee5a4afec74c23"
 dependencies = [
  "portable-atomic",
-]
-
-[[package]]
-name = "stepper-esp"
-version = "0.0.0"
-dependencies = [
- "embassy-executor",
- "embassy-futures",
- "embassy-time",
- "embedded-hal-async",
- "esp-alloc",
- "esp-backtrace",
- "esp-bootloader-esp-idf",
- "esp-hal",
- "esp-println",
- "esp-radio",
- "esp-rtos",
- "heapless 0.9.4",
- "static_cell",
- "trouble-host",
-]
-
-[[package]]
-name = "stepper-rp"
-version = "0.0.0"
-dependencies = [
- "cortex-m",
- "cortex-m-rt",
- "embassy-executor",
- "embassy-futures",
- "embassy-rp",
- "embassy-sync 0.8.0",
- "embassy-time",
- "embedded-alloc",
- "fixed",
- "libm",
- "panic-halt",
- "rhai",
- "stepper-esp",
 ]
 
 [[package]]

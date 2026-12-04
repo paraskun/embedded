@@ -6,6 +6,7 @@ includes:
   cnt: cnt/Taskfile.yml
   coder: coder/Taskfile.yml
   decoder: decoder/Taskfile.yml
+  hec: hec/Taskfile.yml
   mem: mem/Taskfile.yml
   mux: mux/Taskfile.yml
   pr_coder: pr_coder/Taskfile.yml

@@ -1,0 +1,10 @@
+version: '3'
+
+tasks:
+  build:
+    cmds:
+      - cargo build --release --bin dyno
+
+  flash:
+    cmds:
+      - cargo run --release --bin dyno

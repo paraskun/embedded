@@ -1,6 +1,6 @@
 #![no_std]
 
-pub const RP_I2C_ADDRESS: u8 = 0x42;
+pub const CTRL_I2C_ADDR: u8 = 0x42;
 pub const MAX_SOURCE_BYTES: usize = 512;
 pub const MAX_FRAME_BYTES: usize = 3 + MAX_SOURCE_BYTES;
 
@@ -18,11 +18,11 @@ pub enum ProtocolError {
 
 impl<'a> Command<'a> {
     pub fn encode(&self, frame: &mut [u8]) -> Result<usize, ProtocolError> {
-        let enable;
+        let mut enable = [0u8; 1];
         let (opcode, payload) = match self {
             Self::Source(source) => (0x01, source.as_bytes()),
             Self::Enable(value) => {
-                enable = [u8::from(*value)];
+                enable[0] = u8::from(*value);
                 (0x02, enable.as_slice())
             }
         };
@@ -52,8 +52,9 @@ impl<'a> Command<'a> {
         let payload = &frame[3..];
         match frame[0] {
             0x01 => {
-                let source =
-                    core::str::from_utf8(payload).map_err(|_| ProtocolError::InvalidValue)?;
+                let source = core::str::from_utf8(payload)
+                    .map_err(|_| ProtocolError::InvalidValue)?;
+
                 Ok(Self::Source(source))
             }
             0x02 => match payload {

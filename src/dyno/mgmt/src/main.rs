@@ -9,14 +9,12 @@ use esp_radio::ble::controller::BleConnector;
 use esp_println as _;
 use esp_backtrace as _;
 
-use stepper_esp::{Command, MAX_FRAME_BYTES, ProtocolError, RP_I2C_ADDRESS};
 use trouble_host::prelude::*;
+use dyno::{Command, MAX_FRAME_BYTES, ProtocolError, CTRL_I2C_ADDR};
 
 esp_bootloader_esp_idf::esp_app_desc!();
 
-const MAX_CONNECTIONS: usize = 1;
-
-#[gatt_server(connections_max = MAX_CONNECTIONS)]
+#[gatt_server(connections_max = 1)]
 struct Server {
     program: ProgramService,
 }
@@ -63,7 +61,7 @@ async fn main(_spawner: Spawner) {
 
     let connector = BleConnector::new(hal.BT, Default::default()).unwrap();
     let controller: ExternalController<_, 20> = ExternalController::new(connector);
-    let mut resources: HostResources<_, DefaultPacketPool, MAX_CONNECTIONS, 2> =
+    let mut resources: HostResources<_, DefaultPacketPool, 1, 2> =
         HostResources::new();
     let stack = trouble_host::new(controller, &mut resources).build();
     let mut runner = stack.runner();
@@ -192,7 +190,7 @@ async fn forward<'stack, 'server>(
             Err(error) => return write.reject(error),
         };
 
-        match i2c.write(RP_I2C_ADDRESS, &frame[..len]).await {
+        match i2c.write(CTRL_I2C_ADDR, &frame[..len]).await {
             Ok(()) => write.accept(),
             Err(error) => {
                 esp_println::println!("I2C transfer failed: {:?}", error);

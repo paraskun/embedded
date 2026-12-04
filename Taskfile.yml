@@ -13,9 +13,9 @@ includes:
   u2l:
     taskfile: ./src/u2l/Taskfile.yml
     dir: ./src/u2l
-  stepper:
-    taskfile: ./src/stepper/Taskfile.yml
-    dir: ./src/stepper
+  dyno:
+    taskfile: ./src/dyno/Taskfile.yml
+    dir: ./src/dyno
   shared:
     taskfile: ./src/shared/Taskfile.yml
     dir: ./src/shared

@@ -1,0 +1,10 @@
+version: '3'
+
+tasks:
+  test:
+    desc: Run the self-checking HEC testbench
+    dir: '{{.TASKFILE_DIR}}'
+    cmds:
+      - mkdir -p ../out/hec
+      - '{{.IVERILOG | default "iverilog -g2012"}} -Wall -s check_tb -o ../out/hec/check_tb.vvp lfsr.sv bch.sv hec.sv check.sv check_tb.sv'
+      - vvp ../out/hec/check_tb.vvp
